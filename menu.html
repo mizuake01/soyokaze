@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>施術メニュー・料金 | そよ風整骨院</title>
+    <meta name="description" content="そよ風整骨院の施術メニューと料金一覧。保険診療から、骨盤矯正・猫背矯正などの自費診療まで。明確な料金設定で安心してご利用いただけます。">
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Poppins:wght@400;600&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        .page-hero {
+            position: relative;
+            height: 300px;
+            background-image: url('treatment.png');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--color-white);
+            margin-top: 50px;
+        }
+
+        .page-hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+        }
+
+        .page-hero h1 {
+            position: relative;
+            z-index: 1;
+            font-family: var(--font-en);
+            font-size: 3rem;
+            letter-spacing: 0.1em;
+        }
+
+        .price-category-title {
+            background-color: var(--color-sub);
+            color: var(--color-primary);
+            padding: var(--spacing-sm) var(--spacing-lg);
+            border-radius: var(--radius-sm);
+            display: inline-block;
+            margin-bottom: var(--spacing-lg);
+            font-size: 1.5rem;
+        }
+
+        /* Insurance Table */
+        .insurance-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: var(--spacing-sm);
+            background-color: #fff;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .insurance-table th,
+        .insurance-table td {
+            padding: var(--spacing-md);
+            border: 1px solid var(--color-border);
+            text-align: left;
+        }
+
+        .insurance-table th {
+            background-color: var(--color-sub);
+            color: var(--color-primary);
+            font-weight: 700;
+            width: 30%;
+        }
+
+        /* Self-pay Cards */
+        .menu-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: var(--spacing-lg);
+        }
+
+        .menu-card {
+            background: #fff;
+            border-radius: var(--radius-md);
+            box-shadow: var(--shadow-sm);
+            padding: var(--spacing-lg);
+            border-top: 5px solid var(--color-accent);
+        }
+
+        .menu-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            margin-bottom: var(--spacing-sm);
+            border-bottom: 1px solid var(--color-border);
+            padding-bottom: var(--spacing-sm);
+        }
+
+        .menu-name {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--color-primary);
+        }
+
+        .menu-price {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--color-text);
+        }
+
+        .menu-detail dt {
+            font-weight: 700;
+            margin-top: var(--spacing-sm);
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        .menu-detail dd {
+            margin-bottom: var(--spacing-xs);
+        }
+
+        /* Ticket Table */
+        .ticket-table {
+            width: 100%;
+            max-width: 600px;
+            margin: 0 auto;
+            border-collapse: collapse;
+            background-color: #fff;
+        }
+
+        .ticket-table th,
+        .ticket-table td {
+            padding: var(--spacing-md);
+            border-bottom: 1px solid var(--color-border);
+        }
+
+        .ticket-table th {
+            text-align: left;
+            color: var(--color-primary);
+        }
+
+        .ticket-table td {
+            text-align: right;
+            font-weight: 700;
+        }
+
+        .discount-badge {
+            background-color: #ff6b6b;
+            color: white;
+            font-size: 0.8rem;
+            padding: 2px 6px;
+            border-radius: 4px;
+            margin-left: 8px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="container header-container">
+            <div class="logo">
+                <a href="index.html">
+                    <span class="logo-text">そよ風整骨院</span>
+                    <span class="logo-sub">横浜市港北区の整骨院</span>
+                </a>
+            </div>
+            <nav class="nav-menu">
+                <ul class="nav-menu">
+                    <li class="nav-item"><a href="about.html">当院について</a></li>
+                    <li class="nav-item"><a href="menu.html">施術メニュー</a></li>
+                    <li class="nav-item"><a href="symptoms.html">お悩み別</a></li>
+                    <li class="nav-item"><a href="voice.html">患者様の声</a></li>
+                    <li class="nav-item"><a href="access.html">アクセス</a></li>
+                    <li class="nav-item"><a href="contact.html">ご予約</a></li>
+                </ul>
+            </nav>
+            <div class="header-cta">
+                <a href="tel:045-546-1234" class="header-tel">
+                    <span class="tel-number"><i class="fas fa-phone-alt"></i> 045-546-1234</span>
+                    <span class="tel-label">受付: 9:00-20:00 (日祝休)</span>
+                </a>
+                <a href="contact.html" class="btn btn-primary">Web予約</a>
+            </div>
+            <div class="mobile-menu-btn">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </header>
+
+    <!-- Page Hero -->
+    <div class="page-hero fade-in">
+        <h1>MENU</h1>
+    </div>
+
+    <!-- Insurance Section -->
+    <section class="section">
+        <div class="container fade-in">
+            <h2 class="price-category-title"><i class="fas fa-file-medical-alt"></i> 保険診療</h2>
+            <p style="margin-bottom: var(--spacing-md);">急性のケガ（骨折・脱臼・捻挫・打撲・挫傷など）は健康保険が適用されます。<br>※原因がはっきりしている痛みが対象です。
+            </p>
+
+            <table class="insurance-table">
+                <tr>
+                    <th>初診</th>
+                    <td>1,500〜2,500円程度<br><span style="font-size: 0.8rem; color: #888;">※負担割合により異なります</span></td>
+                </tr>
+                <tr>
+                    <th>2回目以降</th>
+                    <td>500〜1,500円程度</td>
+                </tr>
+            </table>
+            <p style="font-size: 0.9rem; color: #e74c3c; margin-top: var(--spacing-sm);">※慢性的な肩こり・腰痛は保険適用外となります。</p>
+        </div>
+    </section>
+
+    <!-- Self-pay Section -->
+    <section class="section" style="background-color: #f9f9f9;">
+        <div class="container fade-in">
+            <h2 class="price-category-title"><i class="fas fa-hand-holding-medical"></i> 自費診療</h2>
+            <p style="margin-bottom: var(--spacing-lg);">慢性的な症状や、より高度な施術をご希望の方へ。根本改善を目指すメニューです。</p>
+
+            <div class="menu-list">
+                <!-- 骨盤矯正 -->
+                <div class="menu-card">
+                    <div class="menu-header">
+                        <h3 class="menu-name">骨盤矯正</h3>
+                        <span class="menu-price">¥5,500</span>
+                    </div>
+                    <p>骨盤の歪みを整え、姿勢を改善。腰痛・肩こりの根本原因にアプローチします。</p>
+                    <dl class="menu-detail">
+                        <dt>施術時間</dt>
+                        <dd>約40分</dd>
+                        <dt>おすすめの方</dt>
+                        <dd>デスクワークの方、産後のママ、姿勢が気になる方</dd>
+                    </dl>
+                </div>
+
+                <!-- 猫背矯正 -->
+                <div class="menu-card">
+                    <div class="menu-header">
+                        <h3 class="menu-name">猫背矯正</h3>
+                        <span class="menu-price">¥4,400</span>
+                    </div>
+                    <p>丸まった背中を正しいポジションに。胸郭を広げて呼吸が楽になり、見た目も改善。</p>
+                    <dl class="menu-detail">
+                        <dt>施術時間</dt>
+                        <dd>約30分</dd>
+                        <dt>おすすめの方</dt>
+                        <dd>デスクワーカー、スマホ首の方</dd>
+                    </dl>
+                </div>
+
+                <!-- 肩こり・頭痛専門 -->
+                <div class="menu-card">
+                    <div class="menu-header">
+                        <h3 class="menu-name">肩こり・頭痛専門施術</h3>
+                        <span class="menu-price">¥5,500</span>
+                    </div>
+                    <p>首・肩・背中の筋肉と関節を丁寧にほぐし、血行を改善します。</p>
+                    <dl class="menu-detail">
+                        <dt>施術時間</dt>
+                        <dd>約40分</dd>
+                        <dt>おすすめの方</dt>
+                        <dd>慢性的な肩こり、頭痛持ちの方</dd>
+                    </dl>
+                </div>
+
+                <!-- 腰痛専門 -->
+                <div class="menu-card">
+                    <div class="menu-header">
+                        <h3 class="menu-name">腰痛専門施術</h3>
+                        <span class="menu-price">¥5,500</span>
+                    </div>
+                    <p>腰痛の原因を特定し、筋肉・関節の両面からアプローチします。</p>
+                    <dl class="menu-detail">
+                        <dt>施術時間</dt>
+                        <dd>約40分</dd>
+                        <dt>おすすめの方</dt>
+                        <dd>ぎっくり腰経験者、慢性腰痛の方</dd>
+                    </dl>
+                </div>
+
+                <!-- スポーツ -->
+                <div class="menu-card">
+                    <div class="menu-header">
+                        <h3 class="menu-name">スポーツコンディショニング</h3>
+                        <span class="menu-price">¥6,600</span>
+                    </div>
+                    <p>スポーツによる疲労回復、パフォーマンス向上、ケガの予防。</p>
+                    <dl class="menu-detail">
+                        <dt>施術時間</dt>
+                        <dd>約50分</dd>
+                        <dt>おすすめの方</dt>
+                        <dd>部活動の学生、市民ランナー、ゴルフ愛好者</dd>
+                    </dl>
+                </div>
+
+                <!-- ヘッドケア -->
+                <div class="menu-card">
+                    <div class="menu-header">
+                        <h3 class="menu-name">ヘッドケア</h3>
+                        <span class="menu-price">¥3,850</span>
+                    </div>
+                    <p>頭部・首・目の周りの緊張をやわらげ、深いリラクゼーションを提供します。</p>
+                    <dl class="menu-detail">
+                        <dt>施術時間</dt>
+                        <dd>約30分</dd>
+                        <dt>おすすめの方</dt>
+                        <dd>眼精疲労、頭痛、睡眠の質を上げたい方</dd>
+                    </dl>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tickets -->
+    <section class="section">
+        <div class="container fade-in" style="text-align: center;">
+            <h2 class="section-title">お得な回数券</h2>
+            <table class="ticket-table">
+                <tr>
+                    <th>5回券</th>
+                    <td>¥24,750 <span class="discount-badge">¥550お得</span></td>
+                </tr>
+                <tr>
+                    <th>10回券 <span style="color: #ff6b6b; font-size: 0.8rem;">★人気</span></th>
+                    <td>¥44,000 <span class="discount-badge">¥11,000お得</span></td>
+                </tr>
+            </table>
+            <div style="margin-top: var(--spacing-xl);">
+                <a href="tel:045-546-1234" class="btn btn-primary">ご予約はこちら</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <h2>そよ風整骨院</h2>
+                    <div class="footer-info">
+                        <p>〒222-0037<br>神奈川県横浜市港北区大倉山1-2-3 そよ風ビル1F</p>
+                        <p style="font-size: 1.2rem; font-weight: 700; margin-top: 10px;">045-546-1234</p>
+                    </div>
+                </div>
+                <div class="footer-links">
+                    <h3>Menu</h3>
+                    <ul>
+                        <li><a href="index.html">トップページ</a></li>
+                        <li><a href="about.html">当院について</a></li>
+                        <li><a href="menu.html">施術メニュー・料金</a></li>
+                        <li><a href="voice.html">患者様の声</a></li>
+                        <li><a href="access.html">アクセス</a></li>
+                        <li><a href="contact.html">ご予約・お問い合わせ</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h3>Contact</h3>
+                    <p>ご予約はお電話またはWebから</p>
+                    <a href="tel:045-546-1234" class="btn btn-outline"
+                        style="display: flex; align-items: center; justify-content: center; margin-top: 10px;">
+                        <i class="fas fa-phone-alt" style="margin-right: 8px;"></i> お電話で予約
+                    </a>
+                </div>
+            </div>
+            <div class="copyright">
+                &copy; 2026 そよ風整骨院 All Rights Reserved.
+            </div>
+        </div>
+    </footer>
+
+    <div class="mobile-bottom-bar">
+        <a href="tel:045-546-1234" class="mobile-btn-tel"><i class="fas fa-phone-alt"></i>&nbsp;電話予約</a>
+        <a href="contact.html" class="mobile-btn-web"><i class="far fa-calendar-alt"></i>&nbsp;Web予約</a>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

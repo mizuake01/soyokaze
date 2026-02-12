@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>アクセス・院内案内 | そよ風整骨院</title>
+    <meta name="description" content="そよ風整骨院へのアクセス、Google Maps、院内の様子をご紹介します。駐車場完備、キッズスペースあり。">
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Poppins:wght@400;600&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        .page-hero {
+            position: relative;
+            height: 300px;
+            background-image: url('access_hero.png');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--color-white);
+            margin-top: 50px;
+        }
+
+        .page-hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+        }
+
+        .page-hero h1 {
+            position: relative;
+            z-index: 1;
+            font-family: var(--font-en);
+            font-size: 3rem;
+            letter-spacing: 0.1em;
+        }
+
+        /* Gallery */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: var(--spacing-md);
+        }
+
+        .gallery-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: var(--radius-sm);
+            cursor: pointer;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.05);
+        }
+
+        .gallery-caption {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background: rgba(0, 0, 0, 0.6);
+            color: white;
+            padding: var(--spacing-sm);
+            font-size: 0.9rem;
+            text-align: center;
+        }
+
+        /* Features */
+        .feature-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: var(--spacing-lg);
+            margin-bottom: var(--spacing-xl);
+        }
+
+        .feature-item {
+            background: #fff;
+            padding: var(--spacing-md);
+            border-radius: var(--radius-md);
+            box-shadow: var(--shadow-sm);
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: var(--spacing-sm);
+        }
+
+        .feature-icon {
+            font-size: 2rem;
+            color: var(--color-primary);
+        }
+
+        /* Info Table */
+        .access-info-container {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: var(--spacing-xl);
+        }
+
+        @media (min-width: 768px) {
+            .access-info-container {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        .info-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: #fff;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .info-table th,
+        .info-table td {
+            padding: var(--spacing-md);
+            border-bottom: 1px solid var(--color-border);
+            text-align: left;
+        }
+
+        .info-table th {
+            width: 30%;
+            background-color: var(--color-sub);
+            color: var(--color-primary);
+            font-weight: 700;
+        }
+
+        /* Schedule Table */
+        .schedule-table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: center;
+            background: #fff;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .schedule-table th,
+        .schedule-table td {
+            border: 1px solid var(--color-border);
+            padding: var(--spacing-sm);
+        }
+
+        .schedule-table th {
+            background-color: var(--color-sub);
+            color: var(--color-primary);
+        }
+
+        .circle {
+            color: var(--color-primary);
+            font-size: 1.2rem;
+        }
+
+        .cross {
+            color: #ccc;
+        }
+
+        .triangle {
+            color: var(--color-accent);
+            font-size: 1.2rem;
+        }
+
+        /* Access Text */
+        .access-details {
+            margin-top: var(--spacing-lg);
+        }
+
+        .access-method {
+            margin-bottom: var(--spacing-md);
+            display: flex;
+            align-items: flex-start;
+            gap: var(--spacing-sm);
+        }
+
+        .access-method i {
+            color: var(--color-primary);
+            width: 24px;
+            text-align: center;
+            margin-top: 4px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="container header-container">
+            <div class="logo">
+                <a href="index.html">
+                    <span class="logo-text">そよ風整骨院</span>
+                    <span class="logo-sub">横浜市港北区の整骨院</span>
+                </a>
+            </div>
+            <nav class="nav-menu">
+                <ul class="nav-menu">
+                    <li class="nav-item"><a href="about.html">当院について</a></li>
+                    <li class="nav-item"><a href="menu.html">施術メニュー</a></li>
+                    <li class="nav-item"><a href="symptoms.html">お悩み別</a></li>
+                    <li class="nav-item"><a href="voice.html">患者様の声</a></li>
+                    <li class="nav-item"><a href="access.html">アクセス</a></li>
+                    <li class="nav-item"><a href="contact.html">ご予約</a></li>
+                </ul>
+            </nav>
+            <div class="header-cta">
+                <a href="tel:045-546-1234" class="header-tel">
+                    <span class="tel-number"><i class="fas fa-phone-alt"></i> 045-546-1234</span>
+                    <span class="tel-label">受付: 9:00-20:00 (日祝休)</span>
+                </a>
+                <a href="contact.html" class="btn btn-primary">Web予約</a>
+            </div>
+            <div class="mobile-menu-btn">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </header>
+
+    <!-- Page Hero -->
+    <div class="page-hero fade-in">
+        <h1>ACCESS</h1>
+    </div>
+
+    <!-- Gallery Section -->
+    <section class="section">
+        <div class="container fade-in">
+            <div class="section-title">
+                <span class="en-title">GALLERY</span>
+                院内の様子
+            </div>
+
+            <p style="text-align: center; margin-bottom: var(--spacing-lg);">※画像をクリックすると拡大します</p>
+
+            <div class="gallery-grid">
+                <div class="gallery-item lightbox-trigger" data-full-src="reception_area.png">
+                    <img src="reception_area.png" alt="受付">
+                    <div class="gallery-caption">受付</div>
+                </div>
+                <div class="gallery-item lightbox-trigger" data-full-src="waiting_room.png">
+                    <img src="waiting_room.png" alt="待合室">
+                    <div class="gallery-caption">待合室</div>
+                </div>
+                <div class="gallery-item lightbox-trigger" data-full-src="treatment_space.png">
+                    <img src="treatment_space.png" alt="施術スペース">
+                    <div class="gallery-caption">施術スペース</div>
+                </div>
+                <div class="gallery-item lightbox-trigger" data-full-src="therapy_machine.png">
+                    <img src="therapy_machine.png" alt="最新機器">
+                    <div class="gallery-caption">施術機器</div>
+                </div>
+                <div class="gallery-item lightbox-trigger" data-full-src="kids_space.png">
+                    <img src="kids_space.png" alt="キッズスペース">
+                    <div class="gallery-caption">キッズスペース</div>
+                </div>
+                <div class="gallery-item lightbox-trigger" data-full-src="clinic_exterior.png">
+                    <img src="clinic_exterior.png" alt="外観">
+                    <div class="gallery-caption">外観</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features -->
+    <section class="section" style="background-color: var(--color-sub);">
+        <div class="container fade-in">
+            <h3 class="section-title" style="font-size: 1.5rem; margin-bottom: var(--spacing-lg);">当院の特徴</h3>
+
+            <div class="feature-list">
+                <div class="feature-item">
+                    <i class="fas fa-wheelchair feature-icon"></i>
+                    <span style="font-weight: 700;">バリアフリー対応</span>
+                    <span style="font-size: 0.9rem;">ベビーカーや車椅子でも安心</span>
+                </div>
+                <div class="feature-item">
+                    <i class="fas fa-baby feature-icon"></i>
+                    <span style="font-weight: 700;">キッズスペース完備</span>
+                    <span style="font-size: 0.9rem;">おもちゃ・絵本あり</span>
+                </div>
+                <div class="feature-item">
+                    <i class="far fa-clock feature-icon"></i>
+                    <span style="font-weight: 700;">完全予約制</span>
+                    <span style="font-size: 0.9rem;">待ち時間ほぼなし</span>
+                </div>
+                <div class="feature-item">
+                    <i class="fas fa-tshirt feature-icon"></i>
+                    <span style="font-weight: 700;">着替え貸出あり</span>
+                    <span style="font-size: 0.9rem;">お仕事帰りでもOK</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Info Section -->
+    <section class="section">
+        <div class="container fade-in">
+            <div class="section-title">
+                <span class="en-title">INFORMATION</span>
+                院の基本情報
+            </div>
+
+            <div class="access-info-container">
+                <div>
+                    <table class="info-table">
+                        <tr>
+                            <th>院名</th>
+                            <td>そよ風整骨院</td>
+                        </tr>
+                        <tr>
+                            <th>住所</th>
+                            <td>〒222-0037<br>神奈川県横浜市港北区大倉山1-2-3 そよ風ビル1F</td>
+                        </tr>
+                        <tr>
+                            <th>電話</th>
+                            <td><a href="tel:045-546-1234"
+                                    style="color: var(--color-text); text-decoration: underline;">045-546-1234</a></td>
+                        </tr>
+                        <tr>
+                            <th>お支払い</th>
+                            <td>現金 / クレジットカード / 交通系IC / PayPay</td>
+                        </tr>
+                        <tr>
+                            <th>駐車場</th>
+                            <td>あり（3台分）</td>
+                        </tr>
+                    </table>
+
+                    <div style="margin-top: var(--spacing-lg);">
+                        <h4 style="margin-bottom: var(--spacing-sm);">受付時間</h4>
+                        <table class="schedule-table">
+                            <thead>
+                                <tr>
+                                    <th>時間</th>
+                                    <th>月</th>
+                                    <th>火</th>
+                                    <th>水</th>
+                                    <th>木</th>
+                                    <th>金</th>
+                                    <th>土</th>
+                                    <th>日</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>9:00<br>|<br>12:30</td>
+                                    <td><span class="circle">●</span></td>
+                                    <td><span class="circle">●</span></td>
+                                    <td><span class="circle">●</span></td>
+                                    <td><span class="circle">●</span></td>
+                                    <td><span class="circle">●</span></td>
+                                    <td><span class="circle">●</span></td>
+                                    <td><span class="cross">×</span></td>
+                                </tr>
+                                <tr>
+                                    <td>15:00<br>|<br>20:00</td>
+                                    <td><span class="circle">●</span></td>
+                                    <td><span class="circle">●</span></td>
+                                    <td><span class="circle">●</span></td>
+                                    <td><span class="circle">●</span></td>
+                                    <td><span class="circle">●</span></td>
+                                    <td><span class="triangle">△</span></td>
+                                    <td><span class="cross">×</span></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <p style="font-size: 0.8rem; margin-top: 5px; color: #666;">※土曜午後は14:00まで診療</p>
+                    </div>
+                </div>
+
+                <div>
+                    <!-- Google Map -->
+                    <div style="width: 100%; height: 300px; margin-bottom: var(--spacing-md);">
+                        <iframe
+                            src="https://maps.google.co.jp/maps?q=35.5218,139.6300+(%E3%81%9D%E3%82%88%E9%A2%A8%E6%95%B4%E9%AA%A8%E9%99%A2)&output=embed&t=m&z=16"
+                            width="100%" height="100%" style="border:0; border-radius: var(--radius-sm);"
+                            allowfullscreen="" loading="lazy"></iframe>
+                    </div>
+
+                    <div class="access-details">
+                        <div class="access-method">
+                            <i class="fas fa-train"></i>
+                            <div>
+                                <strong>電車でお越しの方</strong><br>
+                                東急東横線「大倉山駅」西口より徒歩5分。改札を出て右手の商店街を直進、コンビニの角を左折してすぐです。
+                            </div>
+                        </div>
+                        <div class="access-method">
+                            <i class="fas fa-bus"></i>
+                            <div>
+                                <strong>バスでお越しの方</strong><br>
+                                横浜市営バス「大倉山停留所」下車徒歩1分。
+                            </div>
+                        </div>
+                        <div class="access-method">
+                            <i class="fas fa-car"></i>
+                            <div>
+                                <strong>お車でお越しの方</strong><br>
+                                院の横に専用駐車場が3台分ございます。満車の際は近隣のコインパーキングをご利用ください（駐車証明書提示で200円補助）。
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <h2>そよ風整骨院</h2>
+                    <div class="footer-info">
+                        <p>〒222-0037<br>神奈川県横浜市港北区大倉山1-2-3 そよ風ビル1F</p>
+                        <p style="font-size: 1.2rem; font-weight: 700; margin-top: 10px;">045-546-1234</p>
+                    </div>
+                </div>
+                <div class="footer-links">
+                    <h3>Menu</h3>
+                    <ul>
+                        <li><a href="index.html">トップページ</a></li>
+                        <li><a href="about.html">当院について</a></li>
+                        <li><a href="menu.html">施術メニュー・料金</a></li>
+                        <li><a href="voice.html">患者様の声</a></li>
+                        <li><a href="access.html">アクセス</a></li>
+                        <li><a href="contact.html">ご予約・お問い合わせ</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h3>Contact</h3>
+                    <p>ご予約はお電話またはWebから</p>
+                    <a href="tel:045-546-1234" class="btn btn-outline"
+                        style="display: flex; align-items: center; justify-content: center; margin-top: 10px;">
+                        <i class="fas fa-phone-alt" style="margin-right: 8px;"></i> お電話で予約
+                    </a>
+                </div>
+            </div>
+            <div class="copyright">
+                &copy; 2026 そよ風整骨院 All Rights Reserved.
+            </div>
+        </div>
+    </footer>
+
+    <div class="mobile-bottom-bar">
+        <a href="tel:045-546-1234" class="mobile-btn-tel"><i class="fas fa-phone-alt"></i>&nbsp;電話予約</a>
+        <a href="contact.html" class="mobile-btn-web"><i class="far fa-calendar-alt"></i>&nbsp;Web予約</a>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

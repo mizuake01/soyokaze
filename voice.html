@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>患者様の声 | そよ風整骨院</title>
+    <meta name="description" content="そよ風整骨院をご利用いただいた患者様の声をご紹介します。肩こり・腰痛の改善事例や、スポーツ復帰の喜びの声など。">
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Poppins:wght@400;600&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        .page-hero {
+            position: relative;
+            height: 300px;
+            background-image: url('voice_hero.png');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--color-white);
+            margin-top: 50px;
+        }
+
+        .page-hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.4);
+        }
+
+        .page-hero h1 {
+            position: relative;
+            z-index: 1;
+            font-family: var(--font-en);
+            font-size: 3rem;
+            letter-spacing: 0.1em;
+        }
+
+        .voice-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: var(--spacing-lg);
+        }
+
+        .voice-card {
+            background: #fff;
+            border-radius: var(--radius-md);
+            box-shadow: var(--shadow-sm);
+            padding: var(--spacing-lg);
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+            transition: transform 0.3s ease;
+        }
+
+        .voice-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .voice-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: var(--spacing-sm);
+            border-bottom: 1px solid var(--color-border);
+            padding-bottom: var(--spacing-sm);
+        }
+
+        .voice-meta {
+            font-size: 0.9rem;
+            color: #888;
+            font-weight: 500;
+        }
+
+        .voice-rating {
+            color: #FFD700;
+        }
+
+        .voice-title {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--color-primary);
+            margin-bottom: var(--spacing-md);
+        }
+
+        .voice-text {
+            font-size: 0.95rem;
+            line-height: 1.8;
+            margin-bottom: var(--spacing-lg);
+            flex-grow: 1;
+        }
+
+        .staff-comment {
+            background-color: var(--color-sub);
+            padding: var(--spacing-md);
+            border-radius: var(--radius-sm);
+            font-size: 0.9rem;
+            position: relative;
+        }
+
+        .staff-comment::before {
+            content: 'Staff';
+            position: absolute;
+            top: -10px;
+            left: 10px;
+            background-color: var(--color-primary);
+            color: white;
+            padding: 2px 8px;
+            border-radius: var(--radius-full);
+            font-size: 0.75rem;
+            font-weight: 700;
+        }
+
+        .disclaimer {
+            text-align: right;
+            font-size: 0.8rem;
+            color: #999;
+            margin-top: var(--spacing-sm);
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="container header-container">
+            <div class="logo">
+                <a href="index.html">
+                    <span class="logo-text">そよ風整骨院</span>
+                    <span class="logo-sub">横浜市港北区の整骨院</span>
+                </a>
+            </div>
+            <nav class="nav-menu">
+                <ul class="nav-menu">
+                    <li class="nav-item"><a href="about.html">当院について</a></li>
+                    <li class="nav-item"><a href="menu.html">施術メニュー</a></li>
+                    <li class="nav-item"><a href="symptoms.html">お悩み別</a></li>
+                    <li class="nav-item"><a href="voice.html">患者様の声</a></li>
+                    <li class="nav-item"><a href="access.html">アクセス</a></li>
+                    <li class="nav-item"><a href="contact.html">ご予約</a></li>
+                </ul>
+            </nav>
+            <div class="header-cta">
+                <a href="tel:045-546-1234" class="header-tel">
+                    <span class="tel-number"><i class="fas fa-phone-alt"></i> 045-546-1234</span>
+                    <span class="tel-label">受付: 9:00-20:00 (日祝休)</span>
+                </a>
+                <a href="contact.html" class="btn btn-primary">Web予約</a>
+            </div>
+            <div class="mobile-menu-btn">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </header>
+
+    <!-- Page Hero -->
+    <div class="page-hero fade-in">
+        <h1>VOICE</h1>
+    </div>
+
+    <!-- Voices List -->
+    <section class="section">
+        <div class="container">
+            <div class="section-title fade-in">
+                <span class="en-title">PATIENTS' VOICE</span>
+                実際に施術を受けた患者様の声
+            </div>
+
+            <div class="voice-grid fade-in">
+                <!-- Voice 1 -->
+                <div class="voice-card">
+                    <div class="voice-header">
+                        <div class="voice-rating"><i class="fas fa-star"></i><i class="fas fa-star"></i><i
+                                class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                        <span class="voice-meta">40代 女性 / 肩こり</span>
+                    </div>
+                    <h3 class="voice-title">頭痛薬を飲む回数が激減しました</h3>
+                    <p class="voice-text">
+                        10年以上、慢性の肩こりと頭痛に悩まされ、週に数回は鎮痛剤を飲んでいました。先生に「姿勢の悪さが原因」と指摘され、猫背矯正を受けたところ、1ヶ月ほどで頭痛がほとんどなくなりました。薬に頼らない生活になり、本当に感謝しています。
+                    </p>
+                    <div class="staff-comment">
+                        <p>長い間辛かったですね。姿勢が改善されたことで首への負担が減り、血流が良くなった結果です。引き続きメンテナンスしていきましょう。</p>
+                    </div>
+                </div>
+
+                <!-- Voice 2 -->
+                <div class="voice-card">
+                    <div class="voice-header">
+                        <div class="voice-rating"><i class="fas fa-star"></i><i class="fas fa-star"></i><i
+                                class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                        <span class="voice-meta">30代 男性 / 腰痛</span>
+                    </div>
+                    <h3 class="voice-title">ぎっくり腰で動けなかったのが嘘のよう</h3>
+                    <p class="voice-text">
+                        朝起きようとした瞬間に激痛が走り、妻に支えられて来院しました。ハイボルト治療をしていただき、帰る頃には自力で歩けるようになりました。再発防止のストレッチも教えていただき、毎日続けています。
+                    </p>
+                    <div class="staff-comment">
+                        <p>早期の治療が功を奏しましたね。インナーマッスルを鍛えることで再発は防げますので、一緒に頑張りましょう。</p>
+                    </div>
+                </div>
+
+                <!-- Voice 3 -->
+                <div class="voice-card">
+                    <div class="voice-header">
+                        <div class="voice-rating"><i class="fas fa-star"></i><i class="fas fa-star"></i><i
+                                class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i>
+                        </div>
+                        <span class="voice-meta">50代 女性 / 膝の痛み</span>
+                    </div>
+                    <h3 class="voice-title">階段の昇り降りが楽になりました</h3>
+                    <p class="voice-text">
+                        膝が痛くて趣味のハイキングに行けなくなっていました。整形外科では「加齢」と言われ諦めかけていましたが、こちらで骨盤の歪みと足首の硬さを調整していただき、痛みが和らぎました。来月の山登りが楽しみです。
+                    </p>
+                    <div class="staff-comment">
+                        <p>ハイキング復帰、目標が出来て素晴らしいです！膝にかかる負担を減らす歩き方もまたお伝えしますね。</p>
+                    </div>
+                </div>
+
+                <!-- Voice 4 -->
+                <div class="voice-card">
+                    <div class="voice-header">
+                        <div class="voice-rating"><i class="fas fa-star"></i><i class="fas fa-star"></i><i
+                                class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                        <span class="voice-meta">30代 女性 / 産後骨盤矯正</span>
+                    </div>
+                    <h3 class="voice-title">産前のズボンが履けるようになりました！</h3>
+                    <p class="voice-text">
+                        出産後、体型が戻らず腰痛もあったため、産後骨盤矯正をお願いしました。通うたびに腰周りがスッキリし、入らなくなっていたジーンズが履けるようになりました！キッズスペースがあるので子供連れでも安心でした。
+                    </p>
+                    <div class="staff-comment">
+                        <p>産後のケアはタイミングが大切です。お子様もいつもお利口に待っていてくれましたね。育児の負担に負けない体を作りましょう。</p>
+                    </div>
+                </div>
+
+                <!-- Voice 5 -->
+                <div class="voice-card">
+                    <div class="voice-header">
+                        <div class="voice-rating"><i class="fas fa-star"></i><i class="fas fa-star"></i><i
+                                class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                        <span class="voice-meta">10代 男性 / スポーツ障害</span>
+                    </div>
+                    <h3 class="voice-title">大事な試合に間に合いました</h3>
+                    <p class="voice-text">
+                        バスケの練習中に足首を捻挫し、大会まで2週間しかなく絶望していましたが、先生が毎日丁寧に治療してテーピングも巻いてくれました。おかげで試合に出場でき、ベストパフォーマンスが出せました。
+                    </p>
+                    <div class="staff-comment">
+                        <p>諦めずに通ってくれた努力の結果だよ！試合での活躍、本当に嬉しく思います。ケガをしないフォームも身につけていこう。</p>
+                    </div>
+                </div>
+
+                <!-- Voice 6 -->
+                <div class="voice-card">
+                    <div class="voice-header">
+                        <div class="voice-rating"><i class="fas fa-star"></i><i class="fas fa-star"></i><i
+                                class="fas fa-star"></i><i class="fas fa-star"></i><i class="far fa-star"></i></div>
+                        <span class="voice-meta">60代 男性 / 五十肩</span>
+                    </div>
+                    <h3 class="voice-title">夜も眠れない肩の痛みが改善</h3>
+                    <p class="voice-text">
+                        腕が上がらず、夜中に痛みで目が覚める状態でした。少しずつ可動域を広げる治療をしていただき、今では痛みなく腕が上がるようになりました。ゴルフの練習も再開できそうです。
+                    </p>
+                    <div class="staff-comment">
+                        <p>五十肩は根気が必要ですが、信じて通っていただきありがとうございました。ゴルフ楽しんでくださいね！</p>
+                    </div>
+                </div>
+
+            </div>
+
+            <p class="disclaimer">※個人の感想であり、効果を保証するものではありません。</p>
+
+            <div style="text-align: center; margin-top: var(--spacing-xxl);">
+                <h3 style="margin-bottom: var(--spacing-md);">あなたも体の変化を体験しませんか？</h3>
+                <a href="tel:045-546-1234" class="btn btn-primary">ご予約はこちら</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <h2>そよ風整骨院</h2>
+                    <div class="footer-info">
+                        <p>〒222-0037<br>神奈川県横浜市港北区大倉山1-2-3 そよ風ビル1F</p>
+                        <p style="font-size: 1.2rem; font-weight: 700; margin-top: 10px;">045-546-1234</p>
+                    </div>
+                </div>
+                <div class="footer-links">
+                    <h3>Menu</h3>
+                    <ul>
+                        <li><a href="index.html">トップページ</a></li>
+                        <li><a href="about.html">当院について</a></li>
+                        <li><a href="menu.html">施術メニュー・料金</a></li>
+                        <li><a href="voice.html">患者様の声</a></li>
+                        <li><a href="access.html">アクセス</a></li>
+                        <li><a href="contact.html">ご予約・お問い合わせ</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h3>Contact</h3>
+                    <p>ご予約はお電話またはWebから</p>
+                    <a href="tel:045-546-1234" class="btn btn-outline"
+                        style="display: flex; align-items: center; justify-content: center; margin-top: 10px;">
+                        <i class="fas fa-phone-alt" style="margin-right: 8px;"></i> お電話で予約
+                    </a>
+                </div>
+            </div>
+            <div class="copyright">
+                &copy; 2026 そよ風整骨院 All Rights Reserved.
+            </div>
+        </div>
+    </footer>
+
+    <div class="mobile-bottom-bar">
+        <a href="tel:045-546-1234" class="mobile-btn-tel"><i class="fas fa-phone-alt"></i>&nbsp;電話予約</a>
+        <a href="contact.html" class="mobile-btn-web"><i class="far fa-calendar-alt"></i>&nbsp;Web予約</a>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

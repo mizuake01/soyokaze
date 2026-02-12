@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>お悩み別ガイド | そよ風整骨院</title>
+    <meta name="description" content="肩こり、腰痛、頭痛、スポーツ障害など、症状別の原因と当院のアプローチをご紹介します。">
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Poppins:wght@400;600&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        .page-hero {
+            position: relative;
+            height: 300px;
+            background-image: url('hero_bg.png');
+            /* Reusing existing image */
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--color-white);
+            margin-top: 50px;
+        }
+
+        .page-hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.6);
+        }
+
+        .page-hero h1 {
+            position: relative;
+            z-index: 1;
+            font-family: var(--font-en);
+            font-size: 3rem;
+            letter-spacing: 0.1em;
+        }
+
+        /* Symptom Navigation */
+        .symptom-nav {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: var(--spacing-md);
+            margin-bottom: var(--spacing-xxl);
+        }
+
+        .symptom-nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background: #fff;
+            padding: var(--spacing-md);
+            border-radius: var(--radius-sm);
+            box-shadow: var(--shadow-sm);
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            color: var(--color-text);
+            border: 1px solid var(--color-sub);
+        }
+
+        .symptom-nav-item:hover {
+            transform: translateY(-5px);
+            background-color: var(--color-sub);
+            border-color: var(--color-primary);
+        }
+
+        .symptom-nav-icon {
+            font-size: 2rem;
+            color: var(--color-primary);
+            margin-bottom: var(--spacing-sm);
+        }
+
+        /* Symptom Details */
+        .symptom-section {
+            padding: var(--spacing-xl) 0;
+            border-bottom: 1px solid var(--color-border);
+        }
+
+        .symptom-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: var(--spacing-lg);
+            gap: var(--spacing-md);
+        }
+
+        .symptom-icon-large {
+            font-size: 2.5rem;
+            color: var(--color-accent);
+            background: var(--color-sub);
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .symptom-title {
+            font-size: 2rem;
+            color: var(--color-primary);
+        }
+
+        .symptom-detail-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: var(--spacing-lg);
+        }
+
+        @media (min-width: 768px) {
+            .symptom-detail-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        .symptom-box {
+            background: #fff;
+            padding: var(--spacing-lg);
+            border-radius: var(--radius-md);
+            box-shadow: var(--shadow-sm);
+            margin-bottom: var(--spacing-md);
+        }
+
+        .box-title {
+            font-weight: 700;
+            margin-bottom: var(--spacing-sm);
+            border-bottom: 2px solid var(--color-sub);
+            padding-bottom: var(--spacing-xs);
+            color: var(--color-text);
+        }
+
+        .symptom-approach {
+            grid-column: 1 / -1;
+            background-color: var(--color-sub);
+            border-left: 5px solid var(--color-primary);
+        }
+
+        .symptom-cta {
+            text-align: center;
+            margin-top: var(--spacing-lg);
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="container header-container">
+            <div class="logo">
+                <a href="index.html">
+                    <span class="logo-text">そよ風整骨院</span>
+                    <span class="logo-sub">横浜市港北区の整骨院</span>
+                </a>
+            </div>
+            <nav class="nav-menu">
+                <ul class="nav-menu">
+                    <li class="nav-item"><a href="about.html">当院について</a></li>
+                    <li class="nav-item"><a href="menu.html">施術メニュー</a></li>
+                    <li class="nav-item"><a href="symptoms.html">お悩み別</a></li>
+                    <li class="nav-item"><a href="voice.html">患者様の声</a></li>
+                    <li class="nav-item"><a href="access.html">アクセス</a></li>
+                    <li class="nav-item"><a href="contact.html">ご予約</a></li>
+                </ul>
+            </nav>
+            <div class="header-cta">
+                <a href="tel:045-546-1234" class="header-tel">
+                    <span class="tel-number"><i class="fas fa-phone-alt"></i> 045-546-1234</span>
+                    <span class="tel-label">受付: 9:00-20:00 (日祝休)</span>
+                </a>
+                <a href="contact.html" class="btn btn-primary">Web予約</a>
+            </div>
+            <div class="mobile-menu-btn">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </header>
+
+    <!-- Page Hero -->
+    <div class="page-hero fade-in">
+        <h1>SYMPTOMS</h1>
+    </div>
+
+    <section class="section">
+        <div class="container fade-in">
+            <h2 class="section-title">症状から探す</h2>
+
+            <!-- Navigation -->
+            <div class="symptom-nav">
+                <a href="#shoulder" class="symptom-nav-item">
+                    <i class="fas fa-user-injured symptom-nav-icon"></i>
+                    <span>肩こり</span>
+                </a>
+                <a href="#waist" class="symptom-nav-item">
+                    <i class="fas fa-procedures symptom-nav-icon"></i>
+                    <span>腰痛</span>
+                </a>
+                <a href="#headache" class="symptom-nav-item">
+                    <i class="fas fa-head-side-virus symptom-nav-icon"></i>
+                    <span>頭痛</span>
+                </a>
+                <a href="#pelvis" class="symptom-nav-item">
+                    <i class="fas fa-child symptom-nav-icon"></i>
+                    <span>骨盤の歪み</span>
+                </a>
+                <a href="#sports" class="symptom-nav-item">
+                    <i class="fas fa-running symptom-nav-icon"></i>
+                    <span>スポーツ障害</span>
+                </a>
+                <a href="#postpartum" class="symptom-nav-item">
+                    <i class="fas fa-baby-carriage symptom-nav-icon"></i>
+                    <span>産後ケア</span>
+                </a>
+            </div>
+
+            <!-- Shoulder -->
+            <div id="shoulder" class="symptom-section fade-in">
+                <div class="symptom-header">
+                    <div class="symptom-icon-large"><i class="fas fa-user-injured"></i></div>
+                    <h3 class="symptom-title">肩こり</h3>
+                </div>
+                <div class="symptom-detail-grid">
+                    <div class="symptom-box">
+                        <h4 class="box-title">よくある症状</h4>
+                        <ul>
+                            <li><i class="fas fa-check" style="color:var(--color-accent)"></i> 肩が重い、鉄板が入っているよう</li>
+                            <li><i class="fas fa-check" style="color:var(--color-accent)"></i> 首が回らない、上を向けない</li>
+                            <li><i class="fas fa-check" style="color:var(--color-accent)"></i> 腕や指先にしびれがある</li>
+                        </ul>
+                    </div>
+                    <div class="symptom-box">
+                        <h4 class="box-title">主な原因</h4>
+                        <p>長時間のデスクワークやスマホの使用による姿勢不良（猫背・ストレートネック）が主な原因です。頭の重さを支える首・肩の筋肉が常に緊張し、血流が悪化することでコリや痛みが発生します。</p>
+                    </div>
+                    <div class="symptom-box symptom-approach">
+                        <h4 class="box-title">当院のアプローチ</h4>
+                        <p>まずは硬くなった筋肉を深層からほぐし、血流を改善します。さらに、肩こりの根本原因である「猫背」や「巻き肩」を矯正し、負担のかからない姿勢をつくります。デスクワーク中にできる簡単なストレッチも指導します。
+                        </p>
+                    </div>
+                </div>
+                <div class="symptom-cta">
+                    <a href="#" class="btn btn-primary">この症状で予約する</a>
+                </div>
+            </div>
+
+            <!-- Waist -->
+            <div id="waist" class="symptom-section fade-in">
+                <div class="symptom-header">
+                    <div class="symptom-icon-large"><i class="fas fa-procedures"></i></div>
+                    <h3 class="symptom-title">腰痛</h3>
+                </div>
+                <div class="symptom-detail-grid">
+                    <div class="symptom-box">
+                        <h4 class="box-title">よくある症状</h4>
+                        <ul>
+                            <li><i class="fas fa-check" style="color:var(--color-accent)"></i> 朝起きるときに腰が痛い</li>
+                            <li><i class="fas fa-check" style="color:var(--color-accent)"></i> 長時間座っていると腰が伸びない</li>
+                            <li><i class="fas fa-check" style="color:var(--color-accent)"></i> ぎっくり腰を繰り返している</li>
+                        </ul>
+                    </div>
+                    <div class="symptom-box">
+                        <h4 class="box-title">主な原因</h4>
+                        <p>運動不足による筋力低下、骨盤の歪み、股関節の柔軟性低下などが複雑に関係しています。特にインナーマッスルが弱まると、腰椎を支えきれずに負担がかかります。</p>
+                    </div>
+                    <div class="symptom-box symptom-approach">
+                        <h4 class="box-title">当院のアプローチ</h4>
+                        <p>痛みが強い場合はハイボルト治療（電気療法）で炎症を抑えます。その後、骨盤矯正で体の土台を整え、手技で殿筋や太ももの筋肉を緩めます。再発予防のための体幹トレーニングもアドバイスします。
+                        </p>
+                    </div>
+                </div>
+                <div class="symptom-cta">
+                    <a href="#" class="btn btn-primary">この症状で予約する</a>
+                </div>
+            </div>
+
+            <!-- Sports -->
+            <div id="sports" class="symptom-section fade-in">
+                <div class="symptom-header">
+                    <div class="symptom-icon-large"><i class="fas fa-running"></i></div>
+                    <h3 class="symptom-title">スポーツ障害</h3>
+                </div>
+                <div class="symptom-detail-grid">
+                    <div class="symptom-box">
+                        <h4 class="box-title">よくある症状</h4>
+                        <ul>
+                            <li><i class="fas fa-check" style="color:var(--color-accent)"></i> 捻挫・肉離れがなかなか治らない</li>
+                            <li><i class="fas fa-check" style="color:var(--color-accent)"></i> 運動中や運動後に膝や踵が痛む</li>
+                            <li><i class="fas fa-check" style="color:var(--color-accent)"></i> パフォーマンスが上がらない</li>
+                        </ul>
+                    </div>
+                    <div class="symptom-box">
+                        <h4 class="box-title">主な原因</h4>
+                        <p>オーバーユース（使いすぎ）やフォームの乱れ、柔軟性不足が原因です。また、過去のケガをかばって動くことで、別の箇所を痛めるケースも多く見られます。</p>
+                    </div>
+                    <div class="symptom-box symptom-approach">
+                        <h4 class="box-title">当院のアプローチ</h4>
+                        <p>スポーツトレーナー資格を持つスタッフが、競技特性に合わせた治療を行います。早期回復のための物理療法に加え、正しい身体の使い方やフォームのアドバイスを行い、ケガをしにくい体をつくります。
+                        </p>
+                    </div>
+                </div>
+                <div class="symptom-cta">
+                    <a href="#" class="btn btn-primary">この症状で予約する</a>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <h2>そよ風整骨院</h2>
+                    <div class="footer-info">
+                        <p>〒222-0037<br>神奈川県横浜市港北区大倉山1-2-3 そよ風ビル1F</p>
+                        <p style="font-size: 1.2rem; font-weight: 700; margin-top: 10px;">045-546-1234</p>
+                    </div>
+                </div>
+                <div class="footer-links">
+                    <h3>Menu</h3>
+                    <ul>
+                        <li><a href="index.html">トップページ</a></li>
+                        <li><a href="about.html">当院について</a></li>
+                        <li><a href="menu.html">施術メニュー・料金</a></li>
+                        <li><a href="voice.html">患者様の声</a></li>
+                        <li><a href="access.html">アクセス</a></li>
+                        <li><a href="contact.html">ご予約・お問い合わせ</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h3>Contact</h3>
+                    <p>ご予約はお電話またはWebから</p>
+                    <a href="tel:045-546-1234" class="btn btn-outline"
+                        style="display: flex; align-items: center; justify-content: center; margin-top: 10px;">
+                        <i class="fas fa-phone-alt" style="margin-right: 8px;"></i> お電話で予約
+                    </a>
+                </div>
+            </div>
+            <div class="copyright">
+                &copy; 2026 そよ風整骨院 All Rights Reserved.
+            </div>
+        </div>
+    </footer>
+
+    <div class="mobile-bottom-bar">
+        <a href="tel:045-546-1234" class="mobile-btn-tel"><i class="fas fa-phone-alt"></i>&nbsp;電話予約</a>
+        <a href="contact.html" class="mobile-btn-web"><i class="far fa-calendar-alt"></i>&nbsp;Web予約</a>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+
+                const targetElement = document.querySelector(targetId);
+                const headerOffset = 100;
+                const elementPosition = targetElement.getBoundingClientRect().top;
+                const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
+
+                window.scrollTo({
+                    top: offsetPosition,
+                    behavior: "smooth"
+                });
+            });
+        });
+    </script>
+</body>
+
+</html>

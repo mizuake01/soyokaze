@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>そよ風整骨院 | つらい痛みを、根本から。横浜市〇〇区</title>
+    <meta name="description" content="横浜市〇〇区にある「そよ風整骨院」。つらい肩こり・腰痛・スポーツ障害を根本から改善します。国家資格保有スタッフが丁寧に施術。平日20時まで、土曜も診療。">
+
+    <!-- Google Fonts -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Poppins:wght@400;600&display=swap"
+        rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Swiper CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@10/swiper-bundle.min.css" />
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .hero {
+            background-image: url('hero_bg.png');
+        }
+
+        /* Page specific styles */
+        .check-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: var(--spacing-md);
+            margin-bottom: var(--spacing-lg);
+        }
+
+        .check-item {
+            background: #fff;
+            padding: var(--spacing-md);
+            border-radius: var(--radius-sm);
+            box-shadow: var(--shadow-sm);
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-sm);
+            border-left: 5px solid var(--color-accent);
+        }
+
+        .check-item i {
+            color: var(--color-accent);
+            font-size: 1.2rem;
+        }
+
+        .reason-grid,
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: var(--spacing-lg);
+        }
+
+        .card {
+            background: #fff;
+            border-radius: var(--radius-md);
+            overflow: hidden;
+            box-shadow: var(--shadow-sm);
+            transition: transform 0.3s ease;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .card-img {
+            height: 200px;
+            background-color: #ddd;
+            /* Placeholder color before images are ready */
+            object-fit: cover;
+        }
+
+        .card-body {
+            padding: var(--spacing-lg);
+            flex: 1;
+        }
+
+        .card-title {
+            font-size: 1.25rem;
+            margin-bottom: var(--spacing-sm);
+            color: var(--color-primary);
+        }
+
+        .card-text {
+            font-size: 0.95rem;
+            color: #555;
+            margin-bottom: var(--spacing-md);
+        }
+
+        .step-flow {
+            position: relative;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            flex-wrap: wrap;
+            gap: var(--spacing-lg);
+        }
+
+        .step-item {
+            flex: 1;
+            text-align: center;
+            position: relative;
+            min-width: 150px;
+        }
+
+        /* Connecting line for desktop */
+        @media (min-width: 769px) {
+            .step-item:not(:last-child)::after {
+                content: '';
+                position: absolute;
+                top: 30px;
+                right: -50%;
+                width: 100%;
+                height: 2px;
+                background-color: var(--color-sub);
+                z-index: 0;
+            }
+        }
+
+        .step-icon {
+            width: 60px;
+            height: 60px;
+            background-color: var(--color-sub);
+            color: var(--color-primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto var(--spacing-sm);
+            font-size: 1.5rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .step-label {
+            font-weight: 700;
+            display: block;
+            margin-bottom: var(--spacing-xs);
+        }
+
+        .news-list {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .news-item {
+            display: flex;
+            gap: var(--spacing-md);
+            border-bottom: 1px solid var(--color-border);
+            padding: var(--spacing-md) 0;
+            align-items: baseline;
+        }
+
+        .news-date {
+            font-family: var(--font-en);
+            color: #888;
+            font-size: 0.9rem;
+            min-width: 100px;
+        }
+
+        .news-tag {
+            background-color: var(--color-sub);
+            color: var(--color-primary);
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            min-width: 80px;
+            text-align: center;
+        }
+
+        .news-title {
+            flex: 1;
+        }
+
+        .news-title:hover {
+            color: var(--color-accent);
+            text-decoration: underline;
+        }
+
+        .map-section {
+            position: relative;
+            height: 400px;
+        }
+
+        .map-overlay {
+            position: absolute;
+            top: 50%;
+            left: 10%;
+            /* Center overlay */
+            transform: translateY(-50%);
+            background: rgba(255, 255, 255, 0.95);
+            padding: var(--spacing-lg);
+            border-radius: var(--radius-md);
+            box-shadow: var(--shadow-md);
+            max-width: 400px;
+            z-index: 10;
+        }
+
+        /* Swiper Fix */
+        .swiper-slide {
+            height: auto;
+        }
+
+        .review-card {
+            background: #fff;
+            padding: var(--spacing-lg);
+            border-radius: var(--radius-md);
+            box-shadow: var(--shadow-sm);
+            height: 100%;
+        }
+
+        .review-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: var(--spacing-sm);
+        }
+
+        .stars {
+            color: #FFD700;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="container header-container">
+            <div class="logo">
+                <a href="index.html">
+                    <span class="logo-text">そよ風整骨院</span>
+                    <span class="logo-sub">横浜市港北区の整骨院</span>
+                </a>
+            </div>
+
+            <nav class="nav-menu">
+                <ul class="nav-menu">
+                    <li class="nav-item"><a href="about.html">当院について</a></li>
+                    <li class="nav-item"><a href="menu.html">施術メニュー</a></li>
+                    <li class="nav-item"><a href="symptoms.html">お悩み別</a></li>
+                    <li class="nav-item"><a href="voice.html">患者様の声</a></li>
+                    <li class="nav-item"><a href="access.html">アクセス</a></li>
+                    <li class="nav-item"><a href="contact.html">ご予約</a></li>
+                </ul>
+            </nav>
+
+            <div class="header-cta">
+                <a href="tel:045-546-1234" class="header-tel">
+                    <span class="tel-number"><i class="fas fa-phone-alt"></i> 045-546-1234</span>
+                    <span class="tel-label">受付: 9:00-20:00 (日祝休)</span>
+                </a>
+                <a href="contact.html" class="btn btn-primary">Web予約</a>
+            </div>
+
+            <div class="mobile-menu-btn">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </header>
+
+    <!-- Mobile Menu Overlay (Handled by JS toggle on .nav-menu) -->
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content fade-in">
+            <h1 class="hero-title">つらい痛みを、<br>根本から。</h1>
+            <p class="hero-subtitle">横浜市港北区で開院15年。<br>のべ30,000人以上を笑顔にしてきた実績があります。</p>
+            <div class="hero-buttons">
+                <a href="contact.html" class="btn btn-primary">Web予約はこちら</a>
+                <a href="tel:045-546-1234" class="btn btn-outline" style="background: rgba(255,255,255,0.9);">
+                    <i class="fas fa-phone-alt" style="margin-right: 8px;"></i> お電話で予約
+                </a>
+            </div>
+        </div>
+
+        <div class="visit-info-bar">
+            <div class="container visit-info-container">
+                <div><i class="far fa-clock"></i> 平日 9:00〜12:30 / 15:00〜20:00</div>
+                <div><i class="far fa-clock"></i> 土曜 9:00〜14:00</div>
+                <div><i class="far fa-calendar-times"></i> 休診：日曜・祝日</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Problems Section -->
+    <section class="section" style="background-color: var(--color-bg);">
+        <div class="container">
+            <div class="section-title fade-in">
+                <span class="en-title">PROBLEMS</span>
+                こんなお悩みありませんか？
+            </div>
+
+            <div class="check-list fade-in">
+                <div class="check-item"><i class="fas fa-check-circle"></i> 長時間のデスクワークで肩・首がつらい</div>
+                <div class="check-item"><i class="fas fa-check-circle"></i> 朝起きると腰が痛くて動けない</div>
+                <div class="check-item"><i class="fas fa-check-circle"></i> 病院では「異常なし」と言われたのに痛い</div>
+                <div class="check-item"><i class="fas fa-check-circle"></i> マッサージに行ってもすぐ元に戻る</div>
+                <div class="check-item"><i class="fas fa-check-circle"></i> スポーツ中にケガをして痛みが引かない</div>
+                <div class="check-item"><i class="fas fa-check-circle"></i> 産後の骨盤の歪みが気になる</div>
+            </div>
+
+            <div class="text-center fade-in" style="text-align: center; margin-top: var(--spacing-lg);">
+                <p style="font-weight: 700; margin-bottom: var(--spacing-sm);">1つでも当てはまる方、当院にご相談ください</p>
+                <i class="fas fa-chevron-down"
+                    style="color: var(--color-accent); font-size: 1.5rem; animation: bounce 2s infinite;"></i>
+            </div>
+        </div>
+    </section>
+
+    <!-- Reasons Section -->
+    <section class="section">
+        <div class="container">
+            <div class="section-title fade-in">
+                <span class="en-title">REASONS</span>
+                選ばれる3つの理由
+            </div>
+
+            <div class="reason-grid">
+                <div class="card fade-in">
+                    <div class="card-body" style="text-align: center;">
+                        <i class="fas fa-search-plus"
+                            style="font-size: 3rem; color: var(--color-primary); margin-bottom: var(--spacing-md);"></i>
+                        <h3 class="card-title">理由1：原因を見つける丁寧な検査</h3>
+                        <p class="card-text">痛い場所だけでなく、姿勢・動き・生活習慣を総合的にチェックし、本当の原因を見つけ出します。</p>
+                    </div>
+                </div>
+                <div class="card fade-in">
+                    <div class="card-body" style="text-align: center;">
+                        <i class="fas fa-user-md"
+                            style="font-size: 3rem; color: var(--color-primary); margin-bottom: var(--spacing-md);"></i>
+                        <h3 class="card-title">理由2：国家資格保有のスタッフ</h3>
+                        <p class="card-text">柔道整復師の国家資格を持つ経験豊富な施術者が対応します。安心して体をお任せください。</p>
+                    </div>
+                </div>
+                <div class="card fade-in">
+                    <div class="card-body" style="text-align: center;">
+                        <i class="fas fa-running"
+                            style="font-size: 3rem; color: var(--color-primary); margin-bottom: var(--spacing-md);"></i>
+                        <h3 class="card-title">理由3：再発しない体づくり</h3>
+                        <p class="card-text">痛みを取るだけでなく、施術後のセルフケア指導やストレッチで根本改善を目指します。</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Flow Section -->
+    <section class="section" style="background-color: var(--color-sub);">
+        <div class="container">
+            <div class="section-title fade-in">
+                <span class="en-title">FLOW</span>
+                施術の流れ
+            </div>
+
+            <div class="step-flow fade-in">
+                <div class="step-item">
+                    <div class="step-icon"><i class="far fa-calendar-check"></i></div>
+                    <span class="step-label">STEP 1</span>
+                    <p>ご予約</p>
+                </div>
+                <div class="step-item">
+                    <div class="step-icon"><i class="fas fa-clipboard-list"></i></div>
+                    <span class="step-label">STEP 2</span>
+                    <p>問診・検査</p>
+                </div>
+                <div class="step-item">
+                    <div class="step-icon"><i class="fas fa-spa"></i></div>
+                    <span class="step-label">STEP 3</span>
+                    <p>施術</p>
+                </div>
+                <div class="step-item">
+                    <div class="step-icon"><i class="fas fa-chalkboard-teacher"></i></div>
+                    <span class="step-label">STEP 4</span>
+                    <p>セルフケア指導</p>
+                </div>
+                <div class="step-item">
+                    <div class="step-icon"><i class="fas fa-smile"></i></div>
+                    <span class="step-label">STEP 5</span>
+                    <p>お会計・次回予約</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Menu Section -->
+    <section class="section">
+        <div class="container">
+            <div class="section-title fade-in">
+                <span class="en-title">MENU</span>
+                施術メニュー
+            </div>
+
+            <div class="menu-grid">
+                <div class="card fade-in">
+                    <div class="card-body">
+                        <i class="fas fa-bone"
+                            style="font-size: 2rem; color: var(--color-accent); margin-bottom: var(--spacing-sm);"></i>
+                        <h3 class="card-title">骨盤矯正</h3>
+                        <p class="card-text">骨盤の歪みを整え、姿勢を改善。腰痛・肩こりの根本原因にアプローチします。</p>
+                        <p style="font-weight: 700; color: var(--color-primary);">¥5,500 / 約40分</p>
+                    </div>
+                </div>
+                <div class="card fade-in">
+                    <div class="card-body">
+                        <i class="fas fa-child"
+                            style="font-size: 2rem; color: var(--color-accent); margin-bottom: var(--spacing-sm);"></i>
+                        <h3 class="card-title">肩こり・腰痛施術</h3>
+                        <p class="card-text">筋肉と関節の両面からアプローチ。長年のつらい痛みを解消へ導きます。</p>
+                        <p style="font-weight: 700; color: var(--color-primary);">¥5,500 / 約40分</p>
+                    </div>
+                </div>
+                <div class="card fade-in">
+                    <div class="card-body">
+                        <i class="fas fa-volleyball-ball"
+                            style="font-size: 2rem; color: var(--color-accent); margin-bottom: var(--spacing-sm);"></i>
+                        <h3 class="card-title">スポーツリハビリ</h3>
+                        <p class="card-text">スポーツによるケガの早期回復とパフォーマンス向上をサポートします。</p>
+                        <p style="font-weight: 700; color: var(--color-primary);">¥6,600 / 約50分</p>
+                    </div>
+                </div>
+            </div>
+
+            <div style="text-align: center; margin-top: var(--spacing-xl);">
+                <a href="menu.html" class="btn btn-outline">メニュー一覧を見る</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Voice Section -->
+    <section class="section" style="background-color: #f9f9f9;">
+        <div class="container">
+            <div class="section-title fade-in">
+                <span class="en-title">VOICE</span>
+                患者様の声
+            </div>
+
+            <!-- Swiper -->
+            <div class="swiper mySwiper fade-in" style="padding-bottom: 50px;">
+                <div class="swiper-wrapper">
+                    <div class="swiper-slide">
+                        <div class="review-card">
+                            <div class="review-header">
+                                <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i
+                                        class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                                </div>
+                                <span style="font-size: 0.9rem; color: #888;">40代 女性</span>
+                            </div>
+                            <h4 style="margin-bottom: 8px;">慢性的な肩こりが楽になりました</h4>
+                            <p class="card-text">
+                                長年デスクワークで肩こりに悩んでいましたが、こちらで猫背矯正を受けてから姿勢が良くなり、痛みも軽減しました。先生の説明も丁寧で分かりやすかったです。</p>
+                        </div>
+                    </div>
+                    <div class="swiper-slide">
+                        <div class="review-card">
+                            <div class="review-header">
+                                <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i
+                                        class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                                </div>
+                                <span style="font-size: 0.9rem; color: #888;">30代 男性</span>
+                            </div>
+                            <h4 style="margin-bottom: 8px;">スポーツでの怪我で通院</h4>
+                            <p class="card-text">フットサルで足を捻挫してしまい通院しました。最新の治療機器と手技で想像以上に早く復帰できました。セルフケアの相談にも乗ってくれて助かります。
+                            </p>
+                        </div>
+                    </div>
+                    <div class="swiper-slide">
+                        <div class="review-card">
+                            <div class="review-header">
+                                <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i
+                                        class="fas fa-star"></i><i class="fas fa-star"></i><i
+                                        class="fas fa-star-half-alt"></i></div>
+                                <span style="font-size: 0.9rem; color: #888;">50代 女性</span>
+                            </div>
+                            <h4 style="margin-bottom: 8px;">腰の痛みが引きました</h4>
+                            <p class="card-text">朝起きるのも辛い腰痛でしたが、数回の通院でスムーズに動けるようになりました。院内も清潔でリラックスして施術を受けられます。</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="swiper-pagination"></div>
+                <!-- <div class="swiper-button-next"></div>
+                <div class="swiper-button-prev"></div> -->
+            </div>
+
+            <div style="text-align: center;">
+                <a href="voice.html" class="btn btn-primary">もっと見る</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Loop News Section -->
+    <section class="section">
+        <div class="container">
+            <div class="section-title fade-in">
+                <span class="en-title">NEWS</span>
+                お知らせ
+            </div>
+
+            <ul class="news-list fade-in">
+                <li class="news-item">
+                    <span class="news-date">2026.02.09</span>
+                    <span class="news-tag">お知らせ</span>
+                    <a href="#" class="news-title">ホームページをリニューアルしました</a>
+                </li>
+                <li class="news-item">
+                    <span class="news-date">2026.02.01</span>
+                    <span class="news-tag" style="background-color: var(--color-accent); color: white;">休診情報</span>
+                    <a href="#" class="news-title">2月の休診日のお知らせ</a>
+                </li>
+                <li class="news-item">
+                    <span class="news-date">2026.01.20</span>
+                    <span class="news-tag">コラム</span>
+                    <a href="#" class="news-title">デスクワークの方必見！座りながらできるストレッチ</a>
+                </li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- Access Section (Map) -->
+    <section class="map-section">
+        <iframe
+            src="https://maps.google.co.jp/maps?q=35.5218,139.6300+(%E3%81%9D%E3%82%88%E9%A2%A8%E6%95%B4%E9%AA%A8%E9%99%A2)&output=embed&t=m&z=16"
+            width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+
+        <div class="map-overlay">
+            <h3 style="margin-bottom: var(--spacing-sm);">そよ風整骨院</h3>
+            <p style="margin-bottom: var(--spacing-xs);"><i class="fas fa-map-marker-alt"
+                    style="width: 20px; color: var(--color-primary);"></i> 〒222-0037 横浜市港北区大倉山1-2-3</p>
+            <p style="margin-bottom: var(--spacing-xs);"><i class="fas fa-train"
+                    style="width: 20px; color: var(--color-primary);"></i> 東急東横線「大倉山駅」西口より徒歩5分</p>
+            <p><i class="fas fa-parking" style="width: 20px; color: var(--color-primary);"></i> 駐車場3台あり</p>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <h2>そよ風整骨院</h2>
+                    <div class="footer-info">
+                        <p>〒222-0037<br>神奈川県横浜市港北区大倉山1-2-3 そよ風ビル1F</p>
+                        <p style="font-size: 1.2rem; font-weight: 700; margin-top: 10px;">045-546-1234</p>
+                        <p>受付時間: 平日 9:00-12:30 / 15:00-20:00<br>土曜 9:00-14:00 (日曜・祝日休診)</p>
+                    </div>
+                </div>
+
+                <div class="footer-links">
+                    <h3>Menu</h3>
+                    <ul>
+                        <li><a href="index.html">トップページ</a></li>
+                        <li><a href="about.html">当院について</a></li>
+                        <li><a href="menu.html">施術メニュー・料金</a></li>
+                        <li><a href="voice.html">患者様の声</a></li>
+                        <li><a href="access.html">アクセス</a></li>
+                        <li><a href="contact.html">ご予約・お問い合わせ</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-links">
+                    <h3>Contact</h3>
+                    <p style="margin-bottom: 20px;">ご予約はお電話またはWebから<br>お気軽にどうぞ。</p>
+                    <a href="tel:045-546-1234" class="btn btn-outline"
+                        style="display: flex; align-items: center; justify-content: center; margin-bottom: 10px;">
+                        <i class="fas fa-phone-alt" style="margin-right: 8px;"></i> お電話で予約
+                    </a>
+                    <a href="contact.html" class="btn btn-accent"
+                        style="display: flex; align-items: center; justify-content: center;">
+                        Web予約はこちら
+                    </a>
+                </div>
+            </div>
+
+            <div class="copyright">
+                &copy; 2026 そよ風整骨院 All Rights Reserved.
+            </div>
+        </div>
+    </footer>
+
+    <!-- Floating Buttons for Desktop -->
+    <div class="floating-reserve-btn">
+        <a href="contact.html" class="btn btn-primary">ご予約はこちら</a>
+    </div>
+
+    <!-- Mobile Bottom Bar -->
+    <div class="mobile-bottom-bar">
+        <a href="tel:045-546-1234" class="mobile-btn-tel"><i class="fas fa-phone-alt"></i>&nbsp;電話予約</a>
+        <a href="contact.html" class="mobile-btn-web"><i class="far fa-calendar-alt"></i>&nbsp;Web予約</a>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/swiper@10/swiper-bundle.min.js"></script>
+    <script src="script.js"></script>
+    <script>
+        // Initialize Swiper for Testimonials
+        var swiper = new Swiper(".mySwiper", {
+            slidesPerView: 1,
+            spaceBetween: 20,
+            pagination: {
+                el: ".swiper-pagination",
+                clickable: true,
+            },
+            breakpoints: {
+                768: {
+                    slidesPerView: 2,
+                    spaceBetween: 30,
+                },
+                1024: {
+                    slidesPerView: 3,
+                    spaceBetween: 30,
+                },
+            },
+        });
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ご予約・お問い合わせ | そよ風整骨院</title>
+    <meta name="description" content="そよ風整骨院へのご予約・お問い合わせはこちらのフォーム、またはお電話にて承ります。">
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Poppins:wght@400;600&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        .page-hero {
+            position: relative;
+            height: 300px;
+            background-image: url('access_hero.png');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--color-white);
+            margin-top: 50px;
+        }
+
+        .page-hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+        }
+
+        .page-hero h1 {
+            position: relative;
+            z-index: 1;
+            font-family: var(--font-en);
+            font-size: 3rem;
+            letter-spacing: 0.1em;
+        }
+
+        /* Gallery */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: var(--spacing-md);
+        }
+
+        .gallery-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: var(--radius-sm);
+            cursor: pointer;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.05);
+        }
+
+        .gallery-caption {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background: rgba(0, 0, 0, 0.6);
+            color: white;
+            padding: var(--spacing-sm);
+            font-size: 0.9rem;
+            text-align: center;
+        }
+
+        /* Features */
+        .feature-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: var(--spacing-lg);
+            margin-bottom: var(--spacing-xl);
+        }
+
+        .feature-item {
+            background: #fff;
+            padding: var(--spacing-md);
+            border-radius: var(--radius-md);
+            box-shadow: var(--shadow-sm);
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: var(--spacing-sm);
+        }
+
+        .feature-icon {
+            font-size: 2rem;
+            color: var(--color-primary);
+        }
+
+        /* Info Table */
+        .access-info-container {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: var(--spacing-xl);
+        }
+
+        @media (min-width: 768px) {
+            .access-info-container {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        .info-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: #fff;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .info-table th,
+        .info-table td {
+            padding: var(--spacing-md);
+            border-bottom: 1px solid var(--color-border);
+            text-align: left;
+        }
+
+        .info-table th {
+            width: 30%;
+            background-color: var(--color-sub);
+            color: var(--color-primary);
+            font-weight: 700;
+        }
+
+        /* Schedule Table */
+        .schedule-table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: center;
+            background: #fff;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .schedule-table th,
+        .schedule-table td {
+            border: 1px solid var(--color-border);
+            padding: var(--spacing-sm);
+        }
+
+        .schedule-table th {
+            background-color: var(--color-sub);
+            color: var(--color-primary);
+        }
+
+        .circle {
+            color: var(--color-primary);
+            font-size: 1.2rem;
+        }
+
+        .cross {
+            color: #ccc;
+        }
+
+        .triangle {
+            color: var(--color-accent);
+            font-size: 1.2rem;
+        }
+
+        /* Access Text */
+        .access-details {
+            margin-top: var(--spacing-lg);
+        }
+
+        .access-method {
+            margin-bottom: var(--spacing-md);
+            display: flex;
+            align-items: flex-start;
+            gap: var(--spacing-sm);
+        }
+
+        .access-method i {
+            color: var(--color-primary);
+            width: 24px;
+            text-align: center;
+            margin-top: 4px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="container header-container">
+            <div class="logo">
+                <a href="index.html">
+                    <span class="logo-text">そよ風整骨院</span>
+                    <span class="logo-sub">横浜市港北区の整骨院</span>
+                </a>
+            </div>
+            <nav class="nav-menu">
+                <ul class="nav-menu">
+                    <li class="nav-item"><a href="about.html">当院について</a></li>
+                    <li class="nav-item"><a href="menu.html">施術メニュー</a></li>
+                    <li class="nav-item"><a href="symptoms.html">お悩み別</a></li>
+                    <li class="nav-item"><a href="voice.html">患者様の声</a></li>
+                    <li class="nav-item"><a href="access.html">アクセス</a></li>
+                    <li class="nav-item"><a href="contact.html">ご予約</a></li>
+                </ul>
+            </nav>
+            <div class="header-cta">
+                <a href="tel:045-546-1234" class="header-tel">
+                    <span class="tel-number"><i class="fas fa-phone-alt"></i> 045-546-1234</span>
+                    <span class="tel-label">受付: 9:00-20:00 (日祝休)</span>
+                </a>
+                <a href="contact.html" class="btn btn-primary">Web予約</a>
+            </div>
+            <div class="mobile-menu-btn">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </header>
+
+    <!-- Page Hero -->
+    <div class="page-hero fade-in">
+        <h1>CONTACT</h1>
+    </div>
+
+    <!-- Contact Form Section -->
+    <section class="section">
+        <div class="container fade-in">
+            <div class="section-title">
+                <span class="en-title">RESERVATION</span>
+                ご予約・お問い合わせ
+            </div>
+
+            <p style="text-align: center; margin-bottom: var(--spacing-lg);">
+                ご予約・お問い合わせは、以下のフォームまたはお電話にて承ります。<br>
+                お急ぎの方はお電話にてご連絡ください。
+            </p>
+
+            <div style="text-align: center; margin-bottom: var(--spacing-xl);">
+                <a href="tel:045-546-1234" class="btn btn-primary" style="font-size: 1.5rem; padding: 20px 40px;">
+                    <i class="fas fa-phone-alt" style="margin-right: 15px;"></i> 045-546-1234
+                </a>
+                <p style="margin-top: 10px; font-size: 0.9rem;">受付時間: 平日 9:00-12:30 / 15:00-20:00<br>土曜 9:00-14:00
+                    (日曜・祝日休診)</p>
+            </div>
+
+            <div class="contact-form-container"
+                style="max-width: 800px; margin: 0 auto; background: #fff; padding: var(--spacing-xl); border-radius: var(--radius-md); box-shadow: var(--shadow-sm);">
+                <form action="#" method="post">
+                    <div class="form-group" style="margin-bottom: var(--spacing-lg);">
+                        <label for="name" style="display: block; font-weight: 700; margin-bottom: 8px;">お名前 <span
+                                style="color: red; font-size: 0.8rem;">必須</span></label>
+                        <input type="text" id="name" name="name" required
+                            style="width: 100%; padding: 12px; border: 1px solid var(--color-border); border-radius: var(--radius-sm); font-size: 1rem;">
+                    </div>
+
+                    <div class="form-group" style="margin-bottom: var(--spacing-lg);">
+                        <label for="tel" style="display: block; font-weight: 700; margin-bottom: 8px;">電話番号 <span
+                                style="color: red; font-size: 0.8rem;">必須</span></label>
+                        <input type="tel" id="tel" name="tel" required
+                            style="width: 100%; padding: 12px; border: 1px solid var(--color-border); border-radius: var(--radius-sm); font-size: 1rem;">
+                    </div>
+
+                    <div class="form-group" style="margin-bottom: var(--spacing-lg);">
+                        <label for="email" style="display: block; font-weight: 700; margin-bottom: 8px;">メールアドレス <span
+                                style="color: red; font-size: 0.8rem;">必須</span></label>
+                        <input type="email" id="email" name="email" required
+                            style="width: 100%; padding: 12px; border: 1px solid var(--color-border); border-radius: var(--radius-sm); font-size: 1rem;">
+                    </div>
+
+                    <div class="form-group" style="margin-bottom: var(--spacing-lg);">
+                        <label for="menu" style="display: block; font-weight: 700; margin-bottom: 8px;">ご希望メニュー</label>
+                        <select id="menu" name="menu"
+                            style="width: 100%; padding: 12px; border: 1px solid var(--color-border); border-radius: var(--radius-sm); font-size: 1rem;">
+                            <option value="">選択してください</option>
+                            <option value="first">初回カウンセリング・施術</option>
+                            <option value="pelvis">骨盤矯正</option>
+                            <option value="general">肩こり・腰痛施術</option>
+                            <option value="sports">スポーツリハビリ</option>
+                            <option value="other">その他・相談したい</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group" style="margin-bottom: var(--spacing-lg);">
+                        <label for="datetime"
+                            style="display: block; font-weight: 700; margin-bottom: 8px;">ご希望日時（第一希望）</label>
+                        <input type="datetime-local" id="datetime" name="datetime"
+                            style="width: 100%; padding: 12px; border: 1px solid var(--color-border); border-radius: var(--radius-sm); font-size: 1rem;">
+                    </div>
+
+                    <div class="form-group" style="margin-bottom: var(--spacing-lg);">
+                        <label for="message"
+                            style="display: block; font-weight: 700; margin-bottom: 8px;">お問い合わせ内容・症状など</label>
+                        <textarea id="message" name="message" rows="5"
+                            style="width: 100%; padding: 12px; border: 1px solid var(--color-border); border-radius: var(--radius-sm); font-size: 1rem; resize: vertical;"></textarea>
+                    </div>
+
+                    <div style="text-align: center; margin-top: var(--spacing-xl);">
+                        <button type="submit" class="btn btn-accent"
+                            style="min-width: 200px; font-size: 1.1rem;">送信する</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <h2>そよ風整骨院</h2>
+                    <div class="footer-info">
+                        <p>〒222-0037<br>神奈川県横浜市港北区大倉山1-2-3 そよ風ビル1F</p>
+                        <p style="font-size: 1.2rem; font-weight: 700; margin-top: 10px;">045-546-1234</p>
+                    </div>
+                </div>
+                <div class="footer-links">
+                    <h3>Menu</h3>
+                    <ul>
+                        <li><a href="index.html">トップページ</a></li>
+                        <li><a href="about.html">当院について</a></li>
+                        <li><a href="menu.html">施術メニュー・料金</a></li>
+                        <li><a href="voice.html">患者様の声</a></li>
+                        <li><a href="access.html">アクセス</a></li>
+                        <li><a href="contact.html">ご予約・お問い合わせ</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h3>Contact</h3>
+                    <p>ご予約はお電話またはWebから</p>
+                    <a href="tel:045-546-1234" class="btn btn-outline"
+                        style="display: flex; align-items: center; justify-content: center; margin-top: 10px;">
+                        <i class="fas fa-phone-alt" style="margin-right: 8px;"></i> お電話で予約
+                    </a>
+                </div>
+            </div>
+            <div class="copyright">
+                &copy; 2026 そよ風整骨院 All Rights Reserved.
+            </div>
+        </div>
+    </footer>
+
+    <div class="mobile-bottom-bar">
+        <a href="tel:045-546-1234" class="mobile-btn-tel"><i class="fas fa-phone-alt"></i>&nbsp;電話予約</a>
+        <a href="contact.html" class="mobile-btn-web"><i class="far fa-calendar-alt"></i>&nbsp;Web予約</a>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

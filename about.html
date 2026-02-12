@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>当院について | そよ風整骨院</title>
+    <meta name="description" content="そよ風整骨院の院長紹介・理念・沿革について。院長の山本健太は柔道整復師の国家資格を保有し、15年以上の臨床経験があります。">
+
+    <!-- Google Fonts -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Poppins:wght@400;600&display=swap"
+        rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        .page-hero {
+            position: relative;
+            height: 400px;
+            background-image: url('about_hero.png');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--color-white);
+            margin-top: 50px;
+            /* Header adjustment */
+        }
+
+        .page-hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.4);
+        }
+
+        .page-hero h1 {
+            position: relative;
+            z-index: 1;
+            font-family: var(--font-en);
+            font-size: 3rem;
+            letter-spacing: 0.1em;
+        }
+
+        /* Philosophy Section */
+        .philosophy-container {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .philosophy-title {
+            font-size: 2rem;
+            color: var(--color-primary);
+            margin-bottom: var(--spacing-lg);
+            line-height: 1.4;
+        }
+
+        .philosophy-text p {
+            margin-bottom: var(--spacing-md);
+            font-size: 1.05rem;
+            text-align: justify;
+        }
+
+        /* Director Section */
+        .director-profile {
+            display: flex;
+            flex-direction: column;
+            gap: var(--spacing-xl);
+            background-color: var(--color-white);
+            padding: var(--spacing-xl);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-sm);
+        }
+
+        @media (min-width: 768px) {
+            .director-profile {
+                flex-direction: row;
+                align-items: flex-start;
+            }
+        }
+
+        .director-img {
+            flex: 1;
+            max-width: 400px;
+            width: 100%;
+            border-radius: var(--radius-md);
+            overflow: hidden;
+            box-shadow: var(--shadow-md);
+        }
+
+        .director-info {
+            flex: 1.5;
+        }
+
+        .director-name {
+            font-size: 1.75rem;
+            font-weight: 700;
+            margin-bottom: var(--spacing-xs);
+        }
+
+        .director-name span {
+            font-size: 1rem;
+            font-weight: 400;
+            margin-left: var(--spacing-sm);
+            color: #666;
+            font-family: var(--font-en);
+        }
+
+        .director-title {
+            display: inline-block;
+            background-color: var(--color-sub);
+            color: var(--color-primary);
+            padding: 4px 12px;
+            border-radius: var(--radius-full);
+            font-size: 0.9rem;
+            margin-bottom: var(--spacing-lg);
+            font-weight: 500;
+        }
+
+        .profile-list {
+            margin-bottom: var(--spacing-lg);
+            border-top: 1px solid var(--color-border);
+            padding-top: var(--spacing-md);
+        }
+
+        .profile-list li {
+            margin-bottom: var(--spacing-sm);
+            display: flex;
+            align-items: flex-start;
+        }
+
+        .profile-list li::before {
+            content: '・';
+            margin-right: var(--spacing-xs);
+            color: var(--color-accent);
+            font-weight: 700;
+        }
+
+        .director-message {
+            background-color: #fafafa;
+            padding: var(--spacing-md);
+            border-left: 4px solid var(--color-primary);
+            border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+            font-style: italic;
+        }
+
+        /* History (Timeline) */
+        .timeline {
+            position: relative;
+            max-width: 600px;
+            margin: 0 auto;
+            border-left: 2px solid var(--color-sub);
+            padding-left: var(--spacing-lg);
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: var(--spacing-lg);
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -33px;
+            /* -padding-left + half dot width adjustment */
+            top: 6px;
+            width: 14px;
+            height: 14px;
+            background-color: var(--color-primary);
+            border: 3px solid var(--color-white);
+            border-radius: 50%;
+            box-shadow: 0 0 0 2px var(--color-sub);
+        }
+
+        .timeline-year {
+            font-family: var(--font-en);
+            font-weight: 700;
+            color: var(--color-accent);
+            font-size: 1.2rem;
+            margin-bottom: var(--spacing-xs);
+        }
+
+        /* Licenses */
+        .license-badges {
+            display: flex;
+            flex-wrap: wrap;
+            gap: var(--spacing-md);
+            justify-content: center;
+        }
+
+        .license-badge {
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-sm);
+            background-color: var(--color-white);
+            padding: var(--spacing-sm) var(--spacing-md);
+            border: 1px solid var(--color-border);
+            border-radius: var(--radius-full);
+            color: var(--color-text);
+            font-weight: 500;
+        }
+
+        .license-badge i {
+            color: var(--color-primary);
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="container header-container">
+            <div class="logo">
+                <a href="index.html">
+                    <span class="logo-text">そよ風整骨院</span>
+                    <span class="logo-sub">横浜市港北区の整骨院</span>
+                </a>
+            </div>
+            <nav class="nav-menu">
+                <ul class="nav-menu">
+                    <li class="nav-item"><a href="about.html">当院について</a></li>
+                    <li class="nav-item"><a href="menu.html">施術メニュー</a></li>
+                    <li class="nav-item"><a href="symptoms.html">お悩み別</a></li>
+                    <li class="nav-item"><a href="voice.html">患者様の声</a></li>
+                    <li class="nav-item"><a href="access.html">アクセス</a></li>
+                    <li class="nav-item"><a href="contact.html">ご予約</a></li>
+                </ul>
+            </nav>
+            <div class="header-cta">
+                <a href="tel:045-546-1234" class="header-tel">
+                    <span class="tel-number"><i class="fas fa-phone-alt"></i> 045-546-1234</span>
+                    <span class="tel-label">受付: 9:00-20:00 (日祝休)</span>
+                </a>
+                <a href="contact.html" class="btn btn-primary">Web予約</a>
+            </div>
+            <div class="mobile-menu-btn">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </header>
+
+    <!-- Page Hero -->
+    <div class="page-hero fade-in">
+        <h1>ABOUT</h1>
+    </div>
+
+    <!-- Philosophy -->
+    <section class="section">
+        <div class="container philosophy-container fade-in">
+            <h2 class="philosophy-title">痛みをとるだけでなく、<br>痛みの出ない体へ</h2>
+            <div class="philosophy-text">
+                <p>
+                    「マッサージに行ってもすぐにまた痛くなる」「病院で異常なしと言われたけれどつらい」。
+                    そんなお悩みをお持ちの方が多いのは、痛い場所だけを見て、根本的な原因にアプローチできていないからです。
+                </p>
+                <p>
+                    そよ風整骨院では、一時的な痛みの緩和（対症療法）だけでは不十分だと考えています。
+                    姿勢の歪み、日常のクセ、筋力バランスなど、体全体を診て「痛みの根本原因」を見つけ出すこと。
+                    そして、患者様ご自身が自分の体を理解し、再発しない体づくりができるようサポートすること。
+                </p>
+                <p>
+                    これが私たちの目指す「根本改善」です。
+                    地域の皆様が、痛みや不調から解放され、笑顔で毎日を過ごせるよう全力でお手伝いさせていただきます。
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Director Profile -->
+    <section class="section" style="background-color: var(--color-sub);">
+        <div class="container">
+            <div class="section-title fade-in">
+                <span class="en-title">DIRECTOR</span>
+                院長紹介
+            </div>
+
+            <div class="director-profile fade-in">
+                <div class="director-img">
+                    <img src="director.png" alt="院長 山本健太">
+                </div>
+                <div class="director-info">
+                    <h3 class="director-name">山本 健太<span>Kenta Yamamoto</span></h3>
+                    <span class="director-title">院長 / 柔道整復師</span>
+
+                    <ul class="profile-list">
+                        <li>日本体育大学卒業後、スポーツ整形外科で5年間勤務</li>
+                        <li>都内の整骨院で10年間の臨床経験を積む</li>
+                        <li>2011年、地元横浜市に「そよ風整骨院」を開院</li>
+                        <li>のべ30,000人以上の施術実績</li>
+                    </ul>
+
+                    <div class="director-message">
+                        <p>
+                            「先生の手は魔法の手ですね」と言っていただくことがありますが、魔法ではありません。
+                            解剖学に基づいた正しい見立てと、丁寧な手技があれば、体は必ず応えてくれます。
+                            一人ひとりの患者様に寄り添い、二人三脚で健康な体を取り戻していきましょう。
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- History -->
+    <section class="section">
+        <div class="container">
+            <div class="section-title fade-in">
+                <span class="en-title">HISTORY</span>
+                院の沿革と実績
+            </div>
+
+            <div class="timeline fade-in">
+                <div class="timeline-item">
+                    <div class="timeline-year">2011</div>
+                    <p>横浜市港北区にて「そよ風整骨院」を開院</p>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-year">2015</div>
+                    <p>のべ施術人数10,000人を突破。地域の方々に支えられ5周年を迎える</p>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-year">2018</div>
+                    <p>院内リニューアルを実施。最新の超音波治療器などを導入し、施術環境を強化</p>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-year">2023</div>
+                    <p>のべ施術人数30,000人を突破。産後ケアメニューを拡充</p>
+                </div>
+            </div>
+
+            <div style="margin-top: var(--spacing-xl); text-align: center;">
+                <h4 style="margin-bottom: var(--spacing-md);">保有資格・所属団体</h4>
+                <div class="license-badges">
+                    <div class="license-badge"><i class="fas fa-certificate"></i> 柔道整復師（国家資格）</div>
+                    <div class="license-badge"><i class="fas fa-id-card"></i> 日本柔道整復師会会員</div>
+                    <div class="license-badge"><i class="fas fa-running"></i> スポーツトレーナー認定</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <h2>そよ風整骨院</h2>
+                    <div class="footer-info">
+                        <p>〒222-0037<br>神奈川県横浜市港北区大倉山1-2-3 そよ風ビル1F</p>
+                        <p style="font-size: 1.2rem; font-weight: 700; margin-top: 10px;">045-546-1234</p>
+                    </div>
+                </div>
+                <div class="footer-links">
+                    <h3>Menu</h3>
+                    <ul>
+                        <li><a href="index.html">トップページ</a></li>
+                        <li><a href="about.html">当院について</a></li>
+                        <li><a href="menu.html">施術メニュー・料金</a></li>
+                        <li><a href="voice.html">患者様の声</a></li>
+                        <li><a href="access.html">アクセス</a></li>
+                        <li><a href="contact.html">ご予約・お問い合わせ</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h3>Contact</h3>
+                    <p>ご予約はお電話またはWebから</p>
+                    <a href="tel:045-546-1234" class="btn btn-outline"
+                        style="display: flex; align-items: center; justify-content: center; margin-top: 10px;">
+                        <i class="fas fa-phone-alt" style="margin-right: 8px;"></i> お電話で予約
+                    </a>
+                </div>
+            </div>
+            <div class="copyright">
+                &copy; 2026 そよ風整骨院 All Rights Reserved.
+            </div>
+        </div>
+    </footer>
+
+    <!-- Mobile Bottom Bar -->
+    <div class="mobile-bottom-bar">
+        <a href="tel:045-546-1234" class="mobile-btn-tel"><i class="fas fa-phone-alt"></i>&nbsp;電話予約</a>
+        <a href="contact.html" class="mobile-btn-web"><i class="far fa-calendar-alt"></i>&nbsp;Web予約</a>
+    </div>
+
+    <!-- Scripts -->
+    <script src="script.js"></script>
+</body>
+
+</html>
